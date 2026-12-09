@@ -6,6 +6,7 @@ import type * as THREE from 'three'
 import { useUI } from '../store/ui'
 import { Bodies } from './Bodies'
 import { Effects } from './Effects'
+import { Interaction } from './Interaction'
 import { LabelUpdater } from './Labels'
 import { Markers } from './Markers'
 import { SimLoop } from './SimLoop'
@@ -44,6 +45,7 @@ export function Scene() {
       <Markers />
       <Effects />
       <LabelUpdater />
+      <Interaction />
       {bloom && (
         <EffectComposer>
           <Bloom mipmapBlur luminanceThreshold={1} luminanceSmoothing={0.2} intensity={1.1} radius={0.75} />
