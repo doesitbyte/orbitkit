@@ -10,6 +10,7 @@ import { exaggerated, frameState } from './frameState'
 
 const FLY_MS = 900
 const exaggeratedScratch = new Float64Array(MAX_BODIES)
+const cappedScratch = new Float64Array(MAX_BODIES)
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2)
 
 interface Flight {
@@ -107,6 +108,7 @@ export function SimLoop() {
     const cy = camera.position.y
     const cz = camera.position.z
     const ex = exaggeratedScratch
+    const capped = cappedScratch
     for (let i = 0; i < n; i++) ex[i] = exaggerated(world.radius[i], settings.sizeScale)
     for (let i = 0; i < n; i++) {
       let r = ex[i]
@@ -116,12 +118,26 @@ export function SimLoop() {
         const cap = (0.6 * world.nearest[i] * ex[i]) / (ex[i] + ex[j])
         if (r > cap) r = Math.max(world.radius[i], cap)
       }
+      capped[i] = r
+    }
+    // Keep size order within a family: a moon never looks bigger relative to its planet than
+    // the exaggeration says it should (the planet may have been shrunk by a close neighbour).
+    const parent = engine.hierarchy.parent
+    for (let pass = 0; pass < 2; pass++) {
+      for (let i = 0; i < n && i < parent.length; i++) {
+        const p = parent[i]
+        if (p < 0 || p >= n) continue
+        const limit = (capped[p] * ex[i]) / ex[p]
+        if (capped[i] > limit) capped[i] = Math.max(world.radius[i], limit)
+      }
+    }
+    for (let i = 0; i < n; i++) {
       const dx = rp[i * 3] - cx
       const dy = rp[i * 3 + 1] - cy
       const dz = rp[i * 3 + 2] - cz
       const dist = Math.sqrt(dx * dx + dy * dy + dz * dz)
       const minR = settings.minPixels * frameState.unitsPerPixel * dist
-      frameState.drawR[i] = Math.max(r, minR)
+      frameState.drawR[i] = Math.max(capped[i], minR)
     }
 
     // --- Clip planes follow the zoom level (log depth buffer handles the ratio) -----------
