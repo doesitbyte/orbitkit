@@ -1,14 +1,16 @@
 import { useEffect } from 'react'
-import { engine } from './engine'
+import { boot, loadSettings, persistSettings, quickload, quicksave, startAutosave } from './io/session'
 import { LabelLayer } from './render/Labels'
 import { Scene } from './render/Scene'
 import { useUI } from './store/ui'
 import { BodyList } from './ui/BodyList'
 import { Inspector } from './ui/Inspector'
 import { LaunchHud } from './ui/LaunchHud'
+import { MenuBar } from './ui/MenuBar'
+import { Modals } from './ui/Modals'
 import { TimeBar } from './ui/TimeBar'
 import { Toolbar, useBuildKeys } from './ui/Toolbar'
-import { useKeyboard } from './ui/useKeyboard'
+import { registerKeyHandler, useKeyboard } from './ui/useKeyboard'
 import './ui/ui.css'
 
 export default function App() {
@@ -18,7 +20,26 @@ export default function App() {
   useBuildKeys()
 
   useEffect(() => {
-    engine.loadPreset('solar')
+    loadSettings()
+    const unsub = persistSettings()
+    boot()
+    startAutosave()
+    const unkey = registerKeyHandler((e) => {
+      if (useUI.getState().modal) return false
+      if (e.key === 'k') {
+        quicksave()
+        return true
+      }
+      if (e.key === 'K') {
+        quickload()
+        return true
+      }
+      return false
+    })
+    return () => {
+      unsub()
+      unkey()
+    }
   }, [])
 
   return (
@@ -27,12 +48,14 @@ export default function App() {
       <LabelLayer />
       <LaunchHud />
       <div className={`ui-root${uiHidden ? ' hidden' : ''}`}>
+        <MenuBar />
         <div className="left-col">
           <Toolbar />
           <BodyList />
         </div>
         <Inspector />
         <TimeBar />
+        <Modals />
       </div>
     </div>
   )
