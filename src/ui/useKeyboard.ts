@@ -43,8 +43,28 @@ export function useKeyboard() {
         case 'F':
           if (ui.selectedId !== null) ui.focus(ui.selectedId)
           break
+        case 'h':
+        case 'H':
+          ui.setUiHidden(!ui.uiHidden)
+          break
+        case 'l':
+        case 'L':
+          ui.updateSettings({ labels: !ui.settings.labels })
+          break
+        case 't':
+        case 'T': {
+          const order = ['all', 'selected', 'off'] as const
+          const next = order[(order.indexOf(ui.settings.trails) + 1) % order.length]
+          ui.updateSettings({ trails: next })
+          ui.toast(`Trails: ${next === 'all' ? 'all bodies' : next === 'selected' ? 'selected only' : 'off'}`)
+          break
+        }
+        case '?':
+          ui.setShowShortcuts(!ui.showShortcuts)
+          break
         case 'Escape':
-          if (ui.modal) ui.setModal(null)
+          if (ui.uiHidden) ui.setUiHidden(false)
+          else if (ui.modal) ui.setModal(null)
           else if (ui.showShortcuts) ui.setShowShortcuts(false)
           else if (ui.tool !== 'select') ui.setTool('select')
           else if (ui.focusId !== null) ui.focus(null)

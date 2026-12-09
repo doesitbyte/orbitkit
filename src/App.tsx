@@ -8,6 +8,7 @@ import { Inspector } from './ui/Inspector'
 import { LaunchHud } from './ui/LaunchHud'
 import { MenuBar } from './ui/MenuBar'
 import { Modals } from './ui/Modals'
+import { HintCard, ShortcutsOverlay, Toasts } from './ui/Overlays'
 import { TimeBar } from './ui/TimeBar'
 import { Toolbar, useBuildKeys } from './ui/Toolbar'
 import { registerKeyHandler, useKeyboard } from './ui/useKeyboard'
@@ -55,7 +56,10 @@ export default function App() {
         </div>
         <Inspector />
         <TimeBar />
+        <HintCard />
+        <Toasts />
         <Modals />
+        <ShortcutsOverlay />
       </div>
     </div>
   )
