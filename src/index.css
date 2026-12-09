@@ -1,0 +1,40 @@
+:root {
+  --bg: #04050a;
+  --panel: rgba(14, 17, 28, 0.78);
+  --panel-border: rgba(140, 160, 220, 0.16);
+  --text: #d8deef;
+  --text-dim: #8590ad;
+  --accent: #7aa2ff;
+  --accent-strong: #a8c1ff;
+  --danger: #ff7a7a;
+  --radius: 10px;
+  font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 13px;
+  color: var(--text);
+  background: var(--bg);
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
