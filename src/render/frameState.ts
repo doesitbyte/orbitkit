@@ -17,6 +17,6 @@ const SUN_R = 0.00465
 /** Exaggerate a physical radius: compresses large bodies and inflates small ones. */
 export function exaggerated(physR: number, sizeScale: number): number {
   const p = 1 - 0.5 * sizeScale
-  const c = ((1 + 14 * sizeScale) * SUN_R) / SUN_R ** p
+  const c = ((1 + 9 * sizeScale) * SUN_R) / SUN_R ** p
   return c * physR ** p
 }
