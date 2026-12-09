@@ -69,10 +69,11 @@ export const radiusUnit = (units: Units): FieldUnit =>
     ? { label: 'm', toDisplay: (r) => r * AU_KM * 1000, fromDisplay: (d) => d / (AU_KM * 1000) }
     : { label: 'km', toDisplay: (r) => r * AU_KM, fromDisplay: (d) => d / AU_KM }
 
-export const positionUnit = (units: Units): FieldUnit =>
-  units === 'si'
-    ? { label: 'm', toDisplay: (r) => r * AU_KM * 1000, fromDisplay: (d) => d / (AU_KM * 1000) }
-    : { label: 'AU', toDisplay: (r) => r, fromDisplay: (d) => d }
+export const positionUnit = (units: Units, magnitudeAU = 1): FieldUnit => {
+  if (units === 'si') return { label: 'm', toDisplay: (r) => r * AU_KM * 1000, fromDisplay: (d) => d / (AU_KM * 1000) }
+  if (magnitudeAU < 0.01) return { label: 'km', toDisplay: (r) => r * AU_KM, fromDisplay: (d) => d / AU_KM }
+  return { label: 'AU', toDisplay: (r) => r, fromDisplay: (d) => d }
+}
 
 export const velocityUnit = (units: Units): FieldUnit =>
   units === 'si'

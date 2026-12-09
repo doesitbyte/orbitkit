@@ -147,6 +147,9 @@ function tuneTrailIntervals() {
   const fi = focusId !== null ? world.indexOf(focusId) : -1
   if (fi >= 0) {
     for (let i = 0; i < n; i++) if (h.parent[i] === fi) intervals[fi] = Math.min(intervals[fi], intervals[i])
+    // ...and its parent as densely as the focus, so the parent's loop around it is smooth.
+    const fp = h.parent[fi]
+    if (fp >= 0) intervals[fp] = Math.min(intervals[fp], intervals[fi])
   }
   for (let i = 0; i < n; i++) trails.setInterval(world.ids[i], intervals[i])
 }
@@ -180,3 +183,7 @@ export function systemExtent(): number {
   d.sort((a, b) => a - b)
   return d[Math.min(d.length - 1, Math.floor(d.length * 0.6))]
 }
+
+// The engine holds the live simulation; hot-swapping it would leave components pointing at a
+// stale world, so changes to it trigger a full page reload in development.
+if (import.meta.hot) import.meta.hot.accept(() => location.reload())

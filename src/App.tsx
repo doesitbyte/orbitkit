@@ -3,6 +3,8 @@ import { engine } from './engine'
 import { LabelLayer } from './render/Labels'
 import { Scene } from './render/Scene'
 import { useUI } from './store/ui'
+import { BodyList } from './ui/BodyList'
+import { Inspector } from './ui/Inspector'
 import { LaunchHud } from './ui/LaunchHud'
 import { TimeBar } from './ui/TimeBar'
 import { Toolbar, useBuildKeys } from './ui/Toolbar'
@@ -27,7 +29,9 @@ export default function App() {
       <div className={`ui-root${uiHidden ? ' hidden' : ''}`}>
         <div className="left-col">
           <Toolbar />
+          <BodyList />
         </div>
+        <Inspector />
         <TimeBar />
       </div>
     </div>
