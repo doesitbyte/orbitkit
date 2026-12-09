@@ -8,3 +8,10 @@ createRoot(document.getElementById('root')!).render(
     <App />
   </StrictMode>,
 )
+
+if (import.meta.env.DEV) {
+  // Handy for poking at the sim from the browser console during development.
+  void Promise.all([import('./engine'), import('./store/ui')]).then(([e, u]) => {
+    Object.assign(window, { orbitkit: { engine: e.engine, world: e.world, trails: e.trails, ui: u.useUI } })
+  })
+}

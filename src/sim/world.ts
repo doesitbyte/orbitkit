@@ -56,6 +56,8 @@ export class World {
   readonly radius: Float64Array
   /** Distance to the nearest other body, refreshed by every force pass. */
   readonly nearest: Float64Array
+  /** Index of that nearest body (-1 if alone). */
+  readonly nearestIdx: Int32Array
   readonly kind: Uint8Array
   readonly color: Float32Array
   readonly ids: Int32Array
@@ -81,6 +83,7 @@ export class World {
     this.mass = new Float64Array(capacity)
     this.radius = new Float64Array(capacity)
     this.nearest = new Float64Array(capacity)
+    this.nearestIdx = new Int32Array(capacity)
     this.kind = new Uint8Array(capacity)
     this.color = new Float32Array(capacity * 3)
     this.ids = new Int32Array(capacity)
@@ -182,6 +185,7 @@ export class World {
       this.mass[i] = this.mass[last]
       this.radius[i] = this.radius[last]
       this.nearest[i] = this.nearest[last]
+      this.nearestIdx[i] = -1
       this.kind[i] = this.kind[last]
       this.ids[i] = this.ids[last]
       this.names[i] = this.names[last]
@@ -221,9 +225,10 @@ export class World {
   /** O(n²) force pass. Also records nearest neighbours, the tightest timescale and touching pairs. */
   computeForces() {
     const n = this.count
-    const { pos, vel, acc, mass, radius, nearest } = this
+    const { pos, vel, acc, mass, radius, nearest, nearestIdx } = this
     acc.fill(0, 0, n * 3)
     nearest.fill(Infinity, 0, n)
+    nearestIdx.fill(-1, 0, n)
     let minT2 = Infinity
     const pairs = this.pendingPairs
     pairs.length = 0
@@ -263,8 +268,14 @@ export class World {
         acc[jx + 1] -= dy * fj
         acc[jx + 2] -= dz * fj
 
-        if (d < nearest[i]) nearest[i] = d
-        if (d < nearest[j]) nearest[j] = d
+        if (d < nearest[i]) {
+          nearest[i] = d
+          nearestIdx[i] = j
+        }
+        if (d < nearest[j]) {
+          nearest[j] = d
+          nearestIdx[j] = i
+        }
 
         // Dynamical timescale: free-fall time and crossing time of the pair.
         const mu = G * (mi + mj)
