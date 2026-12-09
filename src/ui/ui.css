@@ -547,3 +547,34 @@ select {
 .app.tool-launch canvas {
   cursor: crosshair;
 }
+
+/* ---- Launch HUD -------------------------------------------------------------------- */
+
+.launch-hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.launch-readout {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(10, 12, 20, 0.85);
+  border: 1px solid var(--panel-border);
+  white-space: nowrap;
+}
+
+.launch-hit {
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: #ff8a7a;
+  font-weight: 700;
+  font-size: 16px;
+  text-shadow: 0 0 6px #000;
+}

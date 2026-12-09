@@ -5,6 +5,7 @@ import { useRef } from 'react'
 import type * as THREE from 'three'
 import { useUI } from '../store/ui'
 import { Bodies } from './Bodies'
+import { BuildTools } from './BuildTools'
 import { Effects } from './Effects'
 import { Interaction } from './Interaction'
 import { LabelUpdater } from './Labels'
@@ -46,6 +47,7 @@ export function Scene() {
       <Effects />
       <LabelUpdater />
       <Interaction />
+      <BuildTools />
       {bloom && (
         <EffectComposer>
           <Bloom mipmapBlur luminanceThreshold={1} luminanceSmoothing={0.2} intensity={1.1} radius={0.75} />
