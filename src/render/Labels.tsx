@@ -59,6 +59,8 @@ export function LabelUpdater() {
         const k = world.kind[i]
         const important = id === ui.selectedId || id === ui.focusId
         let show = important || k === Kind.Star || k === Kind.BlackHole
+        // Asteroids come in swarms: only label them in small systems.
+        if (!show && k === Kind.Asteroid && n > 40) continue
         if (!show) {
           // Show smaller bodies once they're visibly separated from whatever they orbit.
           const p = i < parent.length ? parent[i] : -1
