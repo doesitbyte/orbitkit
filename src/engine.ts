@@ -70,7 +70,8 @@ export const engine = {
   frame(realDt: number) {
     const ui = useUI.getState()
     world.collisions = ui.settings.collisions
-    if (ui.playing && !ui.editing && world.count > 0) {
+    const placingPause = ui.settings.pauseWhilePlacing && ui.tool !== 'select'
+    if (ui.playing && !ui.editing && !placingPause && world.count > 0) {
       const dt = Math.min(realDt, 0.1) * ui.speed
       const res = world.advance(dt, PAIR_BUDGET)
       ui.setSimSlowed(res.limited)
@@ -92,6 +93,23 @@ export const engine = {
     world.advance(ui.speed / 60, PAIR_BUDGET)
     this.refreshHierarchy()
     ui.bumpTick()
+  },
+
+  /** Add a body from a user action. Returns its id, or null at the body limit. */
+  addBody(b: BodyInit): number | null {
+    if (world.full) {
+      useUI.getState().toast(`Body limit reached (${world.capacity}). Delete something first.`)
+      return null
+    }
+    const id = world.add(b)
+    this.structureChanged()
+    return id
+  },
+
+  removeBody(id: number) {
+    if (!world.remove(id)) return
+    trails.remove(id)
+    this.structureChanged()
   },
 
   load(bodies: BodyInit[], time = 0) {
