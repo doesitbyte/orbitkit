@@ -34,6 +34,12 @@ export function SettingsBody() {
           </select>
         </label>
         <Toggle label="Labels" checked={s.labels} onChange={(labels) => update({ labels })} />
+        <Toggle
+          label="Shadows and eclipses"
+          hint="Moons and planets cast shadows on each other (uses the drawn sizes)"
+          checked={s.shadows}
+          onChange={(shadows) => update({ shadows })}
+        />
         <Toggle label="Glow (bloom)" hint="Turn off on slower machines" checked={s.bloom} onChange={(bloom) => update({ bloom })} />
         <Toggle label="Starfield" checked={s.starfield} onChange={(starfield) => update({ starfield })} />
       </div>
