@@ -141,16 +141,6 @@ function tuneTrailIntervals() {
     else if (el && el.speed > 0) interval = el.distance / el.speed / 60
     intervals[i] = Math.min(50, Math.max(1e-4, interval))
   }
-  // The focused body is the reference frame for every trail, so sample it as densely as its
-  // fastest child; otherwise moon loops drawn relative to it come out wobbly.
-  const focusId = useUI.getState().focusId
-  const fi = focusId !== null ? world.indexOf(focusId) : -1
-  if (fi >= 0) {
-    for (let i = 0; i < n; i++) if (h.parent[i] === fi) intervals[fi] = Math.min(intervals[fi], intervals[i])
-    // ...and its parent as densely as the focus, so the parent's loop around it is smooth.
-    const fp = h.parent[fi]
-    if (fp >= 0) intervals[fp] = Math.min(intervals[fp], intervals[fi])
-  }
   for (let i = 0; i < n; i++) trails.setInterval(world.ids[i], intervals[i])
 }
 

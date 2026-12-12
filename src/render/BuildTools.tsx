@@ -488,24 +488,18 @@ function updatePrediction(
   const pred = predictPath(ghost, launch.pos, launch.vel, tNow(), maxTime, prediction.current ?? undefined)
   prediction.current = pred
 
-  // Draw relative to the focused body's predicted motion (same frame as trails).
+  // The true predicted path in the fixed frame, like the trails.
   const ui = useUI.getState()
-  const fGhost = ui.focusId !== null ? ghost.indexOfId(ui.focusId) : -1
-  const fi = ui.focusId !== null ? world.indexOf(ui.focusId) : -1
   const P = path.geometry.attributes.position as THREE.BufferAttribute
   const C = path.geometry.attributes.color as THREE.BufferAttribute
-  const fp: Vec3 = [0, 0, 0]
   let count = 0
   for (let k = 0; k < pred.count; k++) {
-    let x = pred.points[k * 3] - engine.origin[0]
-    let y = pred.points[k * 3 + 1] - engine.origin[1]
-    let z = pred.points[k * 3 + 2] - engine.origin[2]
-    if (fGhost >= 0 && fi >= 0 && ghost.positionAt(fGhost, pred.times[k], fp)) {
-      x = pred.points[k * 3] - fp[0] + world.pos[fi * 3] - engine.origin[0]
-      y = pred.points[k * 3 + 1] - fp[1] + world.pos[fi * 3 + 1] - engine.origin[1]
-      z = pred.points[k * 3 + 2] - fp[2] + world.pos[fi * 3 + 2] - engine.origin[2]
-    }
-    P.setXYZ(count, x, y, z)
+    P.setXYZ(
+      count,
+      pred.points[k * 3] - engine.origin[0],
+      pred.points[k * 3 + 1] - engine.origin[1],
+      pred.points[k * 3 + 2] - engine.origin[2],
+    )
     const f = 1 - (k / Math.max(1, pred.count - 1)) * 0.85
     C.setXYZ(count, 0.65 * f, 0.8 * f, 1.0 * f)
     count++
