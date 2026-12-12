@@ -13,6 +13,7 @@ export interface Settings {
   labels: boolean
   trails: TrailMode
   bloom: boolean
+  shadows: boolean
   starfield: boolean
   pauseWhilePlacing: boolean
   followRotation: boolean
@@ -26,6 +27,7 @@ export const DEFAULT_SETTINGS: Settings = {
   labels: true,
   trails: 'all',
   bloom: true,
+  shadows: true,
   starfield: true,
   pauseWhilePlacing: false,
   followRotation: false,
